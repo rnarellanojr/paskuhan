@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b342a">
+  <meta name="description" content="Six secret Christmas party games. Draw participants, play together, and keep track of everyone's aguinaldo.">
+  <title>Puksaan sa Paskuhan · May maiuwi ka sana</title>
+  <link rel="stylesheet" href="style.css?v=62fcd87459">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="brand" data-action="home" aria-label="Puksaan sa Paskuhan home"><span class="brand-star">✦</span><span>Puksaan <b>sa Paskuhan</b></span></button>
+    <div class="top-actions">
+      <div class="audio-controls" aria-label="Music and sound settings">
+        <div class="audio-line">
+          <button class="audio-toggle" data-action="music" id="music-toggle" aria-label="Play Christmas music" aria-pressed="false"><span aria-hidden="true">♫</span></button>
+          <label for="music-volume">Music</label><input id="music-volume" type="range" min="0" max="100" value="25" aria-label="Music volume"><output id="music-value" for="music-volume">25%</output>
+        </div>
+        <div class="audio-line">
+          <button class="audio-toggle" data-action="sound-effects" id="sound-toggle" aria-label="Mute sound effects" aria-pressed="true"><span aria-hidden="true">♪</span></button>
+          <label for="sound-volume">Sound</label><input id="sound-volume" type="range" min="0" max="100" value="60" aria-label="Sound effects volume"><output id="sound-value" for="sound-volume">60%</output>
+        </div>
+        <div class="music-choice"><label for="music-track">Song</label><select id="music-track" aria-label="Christmas song">
+          <option value="jingle">Jingle Bells · Cheerful</option>
+          <option value="evergreen">Evergreen Waltz · Cozy</option>
+          <option value="snowfall">Snowfall Lullaby · Gentle</option>
+          <option value="workshop">Santa’s Workshop · Playful</option>
+          <option value="mystery">North Pole Mystery · Suspenseful</option>
+        </select></div>
+      </div>
+      <button class="icon-button" data-action="fullscreen" aria-label="Toggle full screen">⛶</button>
+      <button class="button host-button" data-action="gm"><span aria-hidden="true">⚙</span> Game Master</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer><span>Made for good company & a little Christmas luck.</span><span class="save-note">Progress saved on this browser · <button data-action="backup">Back up</button></span></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <audio id="christmas-music" src="assets/christmas-bells.mp3?v=08c660e5b2" loop preload="none"></audio>
+  <script src="core.js?v=5711d0086d"></script>
+  <script src="music.js?v=52bf389f29"></script>
+  <script src="race-screen.js?v=aeba10921c"></script>
+  <script src="app.js?v=6c63f13f5f"></script>
+</body>
+</html>
