@@ -81,7 +81,7 @@
     if(view===3&&!state.games[3]){state.games[3]=C.emptyBluff(state);save();}
     if(view===7&&!state.games[7]){state.games[7]=C.secretDrawGame(state);save();}
     const g=games[view],tag=gameTag(view);
-    // Refresh awards independently so entering a winner does not reload the race iframe.
+    // Refresh awards independently to preserve the race panel's display state.
     if(view===1&&app.querySelector('#jolen-awards')&&app.querySelector('#hulog-race-panel')){
       app.querySelector('.game-title-row .badge').textContent=tag;
       const oldMechanics=app.querySelector('.page>.mechanics');

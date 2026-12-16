@@ -27,9 +27,9 @@ Then visit `http://localhost:8000`. No npm installation or build is needed. Deve
 
 ## Hulog-Jolen
 
-Open Room 1, then Start game. **Open WaveSpeed race** launches the requested tool. **Load in this screen** attempts embedded viewing. **Full screen** expands the panel; **Exit full screen** or Esc returns. **Winners & rounds** returns to manual winner assignment.
+Open Room 1, then Start game. **Open WaveSpeed race** launches the requested tool. **Full screen** expands the launch panel; **Exit full screen** or Esc returns. **Winners & rounds** returns to manual winner assignment.
 
-WaveSpeed opens directly, but embedded viewing was refused in the verification browser. The app therefore starts with a clean launcher instead of loading a blocked frame automatically. The race requires internet access. It is an external service, and its results are assigned manually in this app.
+WaveSpeed opens in a separate tab and requires internet access. It is an external service, and its results are assigned manually in this app.
 
 ## Bring your existing event
 

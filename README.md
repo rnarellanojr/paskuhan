@@ -6,9 +6,9 @@ A buildless Christmas party hub with six mystery rooms and a bonus room accessib
 
 ## Hulog-Jolen race screen
 
-Hulog-Jolen provides a launch screen for the requested [WaveSpeed Random Name Race](https://wavespeed.ai/free-tools/random-name-race) above winner assignment. **Open WaveSpeed race** opens the tool directly; **Load in this screen** attempts embedded viewing. Use **Full screen** to enlarge the race; **Exit full screen** or Esc returns to the game. **Winners & rounds** returns to manual award controls. Recording a result or changing rounds keeps the race iframe mounted so its input and race are retained. Leaving Hulog-Jolen or reloading the page reloads the external tool.
+Hulog-Jolen provides a launch screen for the requested [WaveSpeed Random Name Race](https://wavespeed.ai/free-tools/random-name-race) above winner assignment. **Open WaveSpeed race** opens the tool in a separate tab. **Full screen** enlarges the launch panel; **Exit full screen** or Esc returns. **Winners & rounds** returns to manual award controls.
 
-The tool requires internet access. It remains hosted by WaveSpeed; it is not copied into this package. Embedded loading was refused in the browser used for verification, while the direct page loaded successfully. Provider or browser restrictions can prevent embedding. **Open race in new tab** is available if embedding does not load. Race results are recorded manually in this app.
+The tool requires internet access and remains hosted by WaveSpeed. Race results are recorded manually in this app.
 
 ## Game Master
 
