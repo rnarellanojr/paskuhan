@@ -15,9 +15,9 @@ The tool requires internet access and remains hosted by WaveSpeed. Race results 
 **Settings** opens a dashboard with one editor per game, plus Appearance & draw pool, Music & sound, and Backups & event tools. Each editor has labeled fields, a Save button, and Restore defaults. Changes are checked before saving.
 
 - **Hulog-Jolen:** rounds, winners per round, repeat winners, and cash per winner.
-- **Dahil May Isang Ikaw:** starting players (2–12), custom tile labels, X spotlight speed, and cash prize. Draw players or choose them manually.
-- **May Sweldo o Wala!:** rounds (1–15), timer (0 hides it), role names, repeat participants, and cash prize. Roles are assigned manually for each round.
-- **Hinahanap-Hanap Kita:** two team names, members per team (1–10), winning score (1–20), search words, automatic word advancement, and cash per member. Teams can be drawn or assigned manually.
+- **Matira Matibay:** starting players (2–12), numbered tiles (1–6 by default), custom tile labels, X spotlight speed, and cash prize. Draw players or choose them manually.
+- **May Pera o Wala!:** rounds (1–15), timer (0 hides it), role names, repeat participants, and cash prize. Roles are assigned manually for each round.
+- **Nasaan Ka, Word?:** editable team names (Team A and Team B by default), members per team (1–10), winning score (1–20), search words, automatic word advancement, and cash per member. Teams can be drawn or assigned manually. Team names can also be changed during play without resetting scores.
 - **Kwarta o Kahon:** guaranteed cash choice, box contents (1–60 boxes), and default turn priority. Edit amounts and quantities with row controls. Everyone active gets a turn; the turn order can be edited before play.
 - **Dice, Dice Baby!:** players / die faces (2–12), finish level (1–20), winner count, and cash prize. Assign players to die faces manually or use the draw.
 - **Secret Prize Room:** an ordered list of up to 100 cash or named prizes, with add, remove, and move controls. The Game Master assigns each winner after the physical name draw. Repeat wins can be allowed or prevented. The room remains hidden from the main screen.
@@ -28,7 +28,7 @@ All games have door-color, mechanics-visibility and custom-instruction options. 
 
 ## Saved games and prizes
 
-An active playthrough keeps a copy of its rules. Changing settings does not invalidate its teams, X positions, box contents, results, or earnings. Start/restart that game to use changed rules. Replacing a running roster asks for confirmation before clearing that game's progress and awards. Other games stay saved.
+An active playthrough keeps a copy of its rules. Changing settings does not invalidate its teams, X positions, box contents, results, or earnings. Team name changes take effect immediately; start/restart that game to use changed rules. Replacing a running roster asks for confirmation before clearing that game's progress and awards. Other games stay saved.
 
 Cash per winner and search words can be updated during play. Changing a payout affects future awards; editing a recorded result replaces it instead of adding duplicate credit. Named secret-room prizes are shown separately from cash and included in CSV exports.
 
