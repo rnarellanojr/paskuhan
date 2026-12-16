@@ -64,7 +64,7 @@ function legacyEvent(){
 }
 test('upgrading an old event preserves names, earnings and X positions and upgrades unopened prizes',()=>{
   const legacy=legacyEvent(),s=C.validate(C.migrate(legacy));
-  assert.equal(s.version,6);assert.equal(s.players[0].name,'Original Name');assert.equal(C.totals(s,1),50);assert.deepEqual(s.games[2].xs,legacy.games[2].xs);
+  assert.equal(s.version,7);assert.equal(s.players[0].name,'Original Name');assert.equal(C.totals(s,1),50);assert.deepEqual(s.games[2].xs,legacy.games[2].xs);
   assert.equal(s.games[1].races,undefined);assert.equal(s.games[2].positions,undefined);assert.equal(s.games[5].boxes[4],300);
   assert.equal(legacy.games[5].boxes[4],200);assert.deepEqual(s.settings.searchWords,[]);
 });
@@ -107,9 +107,9 @@ test('Hulog-Jolen directly selects winners even if the random draw pool is exhau
 test('Hulog-Jolen prevents selecting the same winner in different rounds',()=>{
   const s=C.fresh();C.saveResult(s,1,'round1',[1],50);assert.throws(()=>C.saveResult(s,1,'round2',[1],50));assert.equal(Object.keys(s.results).length,1);
 });
-test('pyramid labels are A-F while stored X positions and spin order stay unchanged',()=>{
-  assert.deepEqual([0,1,2,3,4,5].map(C.tileLabel),['A','B','C','D','E','F']);assert.throws(()=>C.tileLabel(6));
-  for(let n=2;n<=6;n++)for(let target=0;target<n;target++){const seq=C.tileSequence(n,target);assert.equal(C.tileLabel(seq.at(-1).tile),'ABCDEF'[target]);}
+test('pyramid labels are 1–6 while stored X positions and spin order stay unchanged',()=>{
+  assert.deepEqual([0,1,2,3,4,5].map(C.tileLabel),['1','2','3','4','5','6']);assert.throws(()=>C.tileLabel(6));
+  for(let n=2;n<=6;n++)for(let target=0;target<n;target++){const seq=C.tileSequence(n,target);assert.equal(C.tileLabel(seq.at(-1).tile),String(target+1));}
 });
 test('individual die race has six different players, six faces, and exactly one winning award',()=>{
   const s=C.fresh();s.games[6]=C.individualRace([1,2,3,4,5,6]);assert.equal(s.games[6].groups,undefined);assert.equal(C.winnerLimit(6,'final'),1);C.validate(s);
@@ -188,7 +188,7 @@ test('version three upgrade changes default icons and archives the fourth bluff 
 test('the previous five-point game upgrades to the earliest three-point finish and retains earnings',()=>{
   const old=wordEvent();old.version=4;const teams=[1,0,1,0,1,0,0,0];old.games[4].scoreHistory=teams.map((team,i)=>({team,wordIndex:i,wordRevealed:false}));old.games[4].scores=[5,3];
   C.saveResult(old,4,'team',[1,2,3],50,'Word search · first to 5');C.saveResult(old,1,'round1',[15],100);
-  const s=C.validate(C.migrate(old));assert.equal(s.version,6);assert.deepEqual(s.games[4].scores,[2,3]);assert.equal(C.wordWinner(s),1);assert.equal(s.games[4].scoreHistory.length,5);
+  const s=C.validate(C.migrate(old));assert.equal(s.version,7);assert.deepEqual(s.games[4].scores,[2,3]);assert.equal(C.wordWinner(s),1);assert.equal(s.games[4].scoreHistory.length,5);
   assert.equal(C.totals(s,1),50);assert.equal(C.totals(s,15),100);assert.equal(old.games[4].scoreHistory.length,8);
   assert.throws(()=>C.addWordPoint(s,0));
 });

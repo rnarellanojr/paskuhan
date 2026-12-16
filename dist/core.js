@@ -7,7 +7,7 @@
   const clone=value=>JSON.parse(JSON.stringify(value));
   const baseDoors=['#bb5262','#4e86be','#9a73bd','#ce9447','#43a5a3','#789c50','#be9951'];
   const defaultSecret=[50,50,50,100,100,150,150,200,200,300,'Minor 1','Minor 2','Grand Prize'].map(prize=>({kind:typeof prize==='number'?'cash':'prize',label:typeof prize==='number'?'₱'+prize:prize,amount:typeof prize==='number'?prize:0}));
-  function defaultConfig(id){return {...{enabled:true,doorColor:baseDoors[id-1],mechanics:'',showMechanics:id!==1},...({1:{rounds:3,winners:1,repeatWinners:false},2:{players:6,tileLabels:['A','B','C','D','E','F'],spinSpeed:1},3:{rounds:3,timer:20,repeatPlayers:false,roles:['Bluffer','Chooser']},4:{teamSize:3,teamNames:['LosarTAPANG','AmoxicLABAN'],target:3,autoNext:true},5:{cash:50,boxValues:[50,50,100,100,300,...Array(11).fill(0)],priority:'unwon'},6:{players:6,levels:4,winners:1},7:{prizes:clone(defaultSecret),repeatWinners:true}}[id])};}
+  function defaultConfig(id){return {...{enabled:true,doorColor:baseDoors[id-1],mechanics:'',showMechanics:id!==1},...({1:{rounds:3,winners:1,repeatWinners:false},2:{players:6,tileLabels:['1','2','3','4','5','6'],spinSpeed:1},3:{rounds:3,timer:20,repeatPlayers:false,roles:['Bluffer','Chooser']},4:{teamSize:3,teamNames:['Team A','Team B'],target:3,autoNext:true},5:{cash:50,boxValues:[50,50,100,100,300,...Array(11).fill(0)],priority:'unwon'},6:{players:6,levels:4,winners:1},7:{prizes:clone(defaultSecret),repeatWinners:true}}[id])};}
   function defaultEvent(){return {subtitle:'May maiuwi ka sana',background:'#0b342a',accent:'#f4cd7b',animations:true,revealSeconds:2.9,excludeWinners:true};}
   function gameConfig(s,id,live=false){return !live&&s?.games?.[id]?.config||s?.settings?.gameOptions?.[id]||defaultConfig(Number(id));}
   function configError(message){throw Error(message);}
@@ -23,9 +23,9 @@
     if(id===7&&(!Array.isArray(c.prizes)||c.prizes.length<1||c.prizes.length>100||c.prizes.some(p=>!p||!['cash','prize'].includes(p.kind)||!text(p.label,80)||!amount(p.amount)||p.kind==='prize'&&p.amount!==0)||typeof c.repeatWinners!=='boolean'))configError('Add 1–100 cash or named prizes. Named prizes have no cash value.');
     return c;
   }
-  function setGameConfig(s,id,input){id=Number(id);if(id<1||id>7)configError('Choose a game.');const known=defaultConfig(id),next={};for(const key of Object.keys(known))next[key]=clone(input[key]??known[key]);validConfig(id,next);s.settings.gameOptions[id]=next;return next;}
+  function setGameConfig(s,id,input){id=Number(id);if(id<1||id>7)configError('Choose a game.');const known=defaultConfig(id),next={};for(const key of Object.keys(known))next[key]=clone(input[key]??known[key]);validConfig(id,next);s.settings.gameOptions[id]=next;if(id===4&&s.games[4]?.config)s.games[4].config.teamNames=clone(next.teamNames);return next;}
   function setEvent(s,input){const next={...defaultEvent(),...input};if(typeof next.subtitle!=='string'||next.subtitle.length>120||!/^#[0-9a-f]{6}$/i.test(next.background)||!/^#[0-9a-f]{6}$/i.test(next.accent)||typeof next.animations!=='boolean'||typeof next.excludeWinners!=='boolean'||!Number.isFinite(next.revealSeconds)||next.revealSeconds<0||next.revealSeconds>8)configError('Check the appearance and draw-pool settings.');s.settings.event=Object.fromEntries(Object.keys(defaultEvent()).map(key=>[key,next[key]]));return next;}
-  function fresh(){return {version:6,players:Array.from({length:15},(_,i)=>profile(i+1)),results:{},games:{},poolEpoch:0,revealed:[],prizes:{1:50,2:50,3:50,4:50,6:50},settings:{searchWords:[],event:defaultEvent(),gameOptions:Object.fromEntries([1,2,3,4,5,6,7].map(id=>[id,defaultConfig(id)]))}};}
+  function fresh(){return {version:7,players:Array.from({length:15},(_,i)=>profile(i+1)),results:{},games:{},poolEpoch:0,revealed:[],prizes:{1:50,2:50,3:50,4:50,6:50},settings:{searchWords:[],event:defaultEvent(),gameOptions:Object.fromEntries([1,2,3,4,5,6,7].map(id=>[id,defaultConfig(id)]))}};}
   function gameSize(s,id){const c=gameConfig(s,id);return Number(id)===4?c.teamSize*2:[2,6].includes(Number(id))?c.players:0;}
   function newGame(s,id,roster=activePlayers(s).map(p=>p.id)){
     const c=clone(gameConfig(s,id,true));validConfig(id,c);if(id===1)return {mode:'winners-only',roster:roster.slice(),round:1,config:c};if(id===3)return {mode:'manual',roster:[],groups:Array.from({length:c.rounds},()=>[]),round:1,config:c};if(id===7)return {mode:'physical-draw',roster:roster.slice(),round:Math.min(nextSecretDraw(s),c.prizes.length),config:c};
@@ -107,7 +107,7 @@
     g.scores[last.team]--;g.wordIndex=Math.min(last.wordIndex,Math.max(0,s.settings.searchWords.length-1));g.wordRevealed=last.wordRevealed;return {cleared};
   }
   function migrate(input){
-    if(!input||![1,2,3,4,5,6].includes(input.version))throw Error('This is not a Puksaan sa Paskuhan backup.');
+    if(!input||![1,2,3,4,5,6,7].includes(input.version))throw Error('This is not a Puksaan sa Paskuhan backup.');
     const s=JSON.parse(JSON.stringify(input));
     if(s.version===1){
       const h=s.games?.[1];if(h){delete h.races;delete h.racing;}
@@ -143,10 +143,15 @@
       for(const r of Object.values(s.results))if(r.game===7){r.prizeLabel=secretPrize(r.slot,s)?.label;r.prizeKind=secretPrize(r.slot,s)?.kind;}
       s.version=6;
     }
+    if(s.version===6){
+      for(const c of [s.settings?.gameOptions?.[2],s.games?.[2]?.config])if(Array.isArray(c?.tileLabels)&&c.tileLabels.length&&c.tileLabels.every((label,i)=>label===String.fromCharCode(65+i)))c.tileLabels=c.tileLabels.map((_,i)=>String(i+1));
+      for(const c of [s.settings?.gameOptions?.[4],s.games?.[4]?.config])if(c?.teamNames?.[0]==='LosarTAPANG'&&c.teamNames[1]==='AmoxicLABAN')c.teamNames=['Team A','Team B'];
+      s.version=7;
+    }
     if(s.games?.[2])s.games[2].spinning=false;return s;
   }
   function validate(s){
-    if(!s||s.version!==6||!Array.isArray(s.players)||s.players.length>1000||!s.games||Array.isArray(s.games)||!s.results||Array.isArray(s.results)||!s.prizes||!Number.isInteger(s.poolEpoch)||s.poolEpoch<0||!s.settings||!Array.isArray(s.settings.searchWords)||s.settings.searchWords.length>60||s.settings.searchWords.some(w=>typeof w!=='string'||w.length>80))throw Error('This is not a Puksaan sa Paskuhan backup.');
+    if(!s||s.version!==7||!Array.isArray(s.players)||s.players.length>1000||!s.games||Array.isArray(s.games)||!s.results||Array.isArray(s.results)||!s.prizes||!Number.isInteger(s.poolEpoch)||s.poolEpoch<0||!s.settings||!Array.isArray(s.settings.searchWords)||s.settings.searchWords.length>60||s.settings.searchWords.some(w=>typeof w!=='string'||w.length>80))throw Error('This is not a Puksaan sa Paskuhan backup.');
     for(const id of [1,2,3,4,5,6,7])validConfig(id,gameConfig(s,id,true));setEvent(s,s.settings.event);
     const ids=new Set();for(const p of s.players){if(!Number.isSafeInteger(p.id)||p.id<1||ids.has(p.id)||typeof p.name!=='string'||p.name.length>80||typeof p.active!=='boolean')throw Error('Invalid participant list.');ids.add(p.id);if(p.avatar&&!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(p.avatar))throw Error('Invalid avatar.');}
     for(const [key,r] of Object.entries(s.results))if(!/^[1-7]:/.test(key)||!Number.isInteger(r.game)||r.game<1||r.game>7||typeof r.slot!=='string'||key!==r.game+':'+r.slot||!Array.isArray(r.winners)||new Set(r.winners).size!==r.winners.length||r.winners.some(id=>!ids.has(id))||!Number.isInteger(r.amount)||r.amount<0||r.amount>100000||!Number.isInteger(r.epoch)||r.epoch<0||!Number.isFinite(r.at)||typeof r.source!=='string')throw Error('Invalid earnings record.');
